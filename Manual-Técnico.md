@@ -32,7 +32,7 @@ El modulo DAC para el audio se controla a partir del protocolo I2S y se le enví
 
 El funcionamiento de este periférico se divide en varios submódulos, los cuales se listan a continuación.
 
-## Submodulo I2S
+### Submodulo I2S
 
 El submódulo principal del DAC es donde se describe la lógica combinacional y secuencial, se hace el llenado de memoria, se realiza la serialización de los datos que vienen del Software y se tienen las máquinas de estado.
 
@@ -69,7 +69,7 @@ En la segunda máquina de estados se realiza la carga del shift register y su co
 
 ![FMS_2](https://user-images.githubusercontent.com/50490584/61930463-6abdbd00-af43-11e9-8cb7-d8b00887be18.png)
 
-## Submodulo Clock
+### Submodulo Clock
 
 Para la comunicación del periférico se configuran los relojes bck y scl, que se ven reflejados en los pines físicos del DAC. El submódulo requiere de una señal sincrónica que funcione como contador, este se compara con divisor_bck y divisor_scl para cambiar de estado. El parámetro phase determina si el cambio de estado es de Alto a Bajo o viceversa.
 
