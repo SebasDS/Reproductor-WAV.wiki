@@ -32,8 +32,10 @@ Este periférico se usa como protocolo de comunicación para enviar los datos de
 
 ## Procesamiento del archivo wav
 
-Como primer paso se debe ubicar el archivo de audio wav que se quiera reproducir en la carpeta firmware, una vez alli por  consola se debe compilar el archivo song_load.py para que éste cree aquí mismo un archivo .h con el mismo nombre del audio .wav. Posteriormente este nuevo archivo se debe colocar dentro de la carpeta build/software/include/. En el i2s.c se debe hacer el "include" del nuevo archivo creado.
+Como primer paso se debe ubicar el archivo de audio wav que se quiera reproducir en la carpeta firmware, una vez allí por  consola se debe compilar el archivo song_load.py para que éste cree aquí mismo un archivo .h con el mismo nombre del audio .wav. Una vez se haya sintetizado el hardware, el nuevo archivo .h se debe colocar dentro de la carpeta build/software/include/. En el i2s.c se debe hacer el "include" del nuevo archivo creado.
 
 `#include <name_audio.h>`
 
 ## Reproducción del Audio
+
+Inicialmente se pone en espera el programa para que reciba el botón que inicia la reproducción "gpio_play". Cuando se presione el botón el software carga los registros de configuración de I2S y envía por GPIO las señales para configurar el funcionamiento del DAC. Típicamente en config_dac_out se debe escribir b1000, en este registro el bit más significativo se puede modificar en cualquier parte del programa para poner un Mute en la salida de audio del DAC. Posteriormente se procede a iniciar la carga de datos a la memoria del periférico I2S.
