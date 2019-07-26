@@ -21,8 +21,10 @@ Este periférico tiene como función cargar el Software en la BIOS, la implement
 ## Timer
 Este periférico se encarga de hacer la temporización del programa, la cual se usa para hacer la interrupciones de espera en el procesamiento del Software. El periférico se añade desde la librería de Litex.
 
-## GPIO - Botón
-Este periférico se utiliza para la lectura del Botón que inicia la reproducción del Audio, se implementa a partir de la librería de Litex.
+## GPIO - Botón y Configuración DAC
+Este periférico se utiliza para la lectura del Botón que inicia la reproducción del Audio, se implementa a partir de la librería de Litex. 
+
+También lo usamos para enviar señales constantes a los pines XMT, FMT, DMP y FLT del DAC PCM5102 para la configuración del Mute, formato (I2S), modulación de emfasis (desactivado) y Latencia respectivamente.
 
 ## I2S - Audio
 
