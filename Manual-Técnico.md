@@ -1,7 +1,7 @@
 A continuación, se describe la documentación técnica para la realización del proyecto.
 
 # SoC
-![SoC](https://github.com/SebasDS/Reproductor-WAV/issues/4)
+![SoC](https://user-images.githubusercontent.com/50490584/61944109-871d2200-af62-11e9-9bb4-402f3950d5b6.jpeg)
 
 El sistema se compone a partir de un System On Chip (SoC), que utiliza como procesador un LM32, un bus Wishbone y una serie de 4 periféricos los cuales son: I2S, Timer, UART y GPIO. Lo anterior se puede observar en la figura del SoC. La sintetización de la parte del Hardware se programa sobre una FPGA-Nexys 4, la cual trabaja a una frecuencia de 100MHz.
 
