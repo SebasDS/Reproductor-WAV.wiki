@@ -40,7 +40,7 @@ Como primer paso se debe ubicar el archivo de audio wav que se quiera reproducir
 
 Inicialmente se pone en espera el programa para que reciba el botón que inicia la reproducción "gpio_play". Cuando se presione el botón de Play, el software carga los registros de configuración de I2S y envía por GPIO las señales para configurar el funcionamiento del DAC. Típicamente en config_dac_out se debe escribir b1000, en este registro el bit más significativo se puede modificar en cualquier parte del programa para poner un Mute en la salida de audio del DAC. Posteriormente se procede a iniciar la carga de datos a la memoria del periférico I2S.
 
-`void cargar_datos(){\n
+`void cargar_datos(){
   int j=0;
   i2s_Start_save_write(1);
   while(j<44099){
