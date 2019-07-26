@@ -24,7 +24,7 @@ Este periférico se encarga de hacer la temporización del programa, la cual se 
 ## GPIO - Botón y Configuración DAC
 Este periférico se utiliza para la lectura del Botón que inicia la reproducción del Audio, se implementa a partir de la librería de Litex. 
 
-También lo usamos para enviar señales constantes a los pines XMT, FMT, DMP y FLT del DAC PCM5102 para la configuración del Mute, formato (I2S), modulación de enfasis (desactivado) y Latencia respectivamente.
+También lo usamos para enviar señales constantes a los pines XMT, FMT, DMP y FLT del DAC PCM5102 para la configuración del Mute, formato (I2S), modulación de énfasis (desactivado) y Latencia respectivamente.
 
 ## I2S - Audio
 
@@ -61,6 +61,6 @@ Inicialmente se pone en espera el programa para que reciba el botón que inicia 
 La función `cargar_datos()` se encarga de poner la información en el registro to_memory para que el periférico los pueda leer. En el argumento de to_memory_write se debe poner el nombre del arreglo que almacena la información del wav en el archivo .h.
 Una vez termina de cargar la primer memoria, podemos enviar un bit activo por `i2s_Play_write()` para inciar la reproducción.
 
-Luego el  programa entra en un nuevo ciclo indefinido donde lee recurrentemente los registros begin_save_1 y begin_save_2 para cargar las memorias con la misma función `cargar_datos()`. Despues de cada carga se debe esperar almenos un milisegundo con `wait_ms()` para evitar la recarga consecutiva de la misma memoria.
+Luego el  programa entra en un nuevo ciclo indefinido donde lee recurrentemente los registros begin_save_1 y begin_save_2 para cargar las memorias con la misma función `cargar_datos()`. Después de cada carga se debe esperar al menos un milisegundo con `wait_ms()` para evitar la recarga consecutiva de la misma memoria.
 
 
