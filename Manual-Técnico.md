@@ -43,12 +43,12 @@ En la lógica combinacional del submodulo I2S se describen los pulsos carga de b
 
 #### Lógica secuencial
 
-Para la lógica secuencial se inicializan los contadores de los relojes del bck y del scl. Posteriormente se elige la memoria en la que se desee empezar a guardas los datos que vienen del Software; cabe decir que si una memoria está recibiendo datos la otra no puede estar haciendo lo mismo, por lo que una de las memorias se encuentra negada.
+Para la lógica secuencial se inicializan los contadores que dominan los relojes del bck y del scl. De manera secuencial se activan los bits de begin_save_ 1 o 2 dependiendo del selector de memoria "sel_mem". Este bit cambia de acuerdo a la reproducción del audio. Los datos que se reproducen provienen de dos memorias, mientras que en una se ejecuta la reproducción, en la otra se ejecuta el almacenamiento.
 
 
 #### Memorias del submodulo I2S
 
-La idea principal de las memorias es que mientras que una esté recibiendo los datos provenientes del I2S, la otra esté mandando los datos al modulo para reproducirlos y cuando se llegué a la mitad del tamaño de palabra, éstas intercambien sus funciones. De tal manera se tienen los siguientes parámetros: habilitar lectura, habilitar guardado en 1 ó 2, los datos (señal de 32 bits), un selector de memoria con reset, un control de memoria 1 ó 2(que serán los que se mandarán a los registros de memoria del SoC) y enable de comienzo. Posteriormente, se crean dos memorias que tienen un ancho 32 y una profundidad de 44100(frecuencia de muestreo), cada una con sus debidos puertos.
+Se instancian dos memorias de 32 bits de ancho por 44100 registros de profundidad. La idea principal de las memorias es que mientras que una esté recibiendo los datos provenientes del Software, la otra esté enviando los datos para serializarlos y reproducirlos. Cuando la reproducción consuma la mitad de datos de una memoria, la otra empieza el almacenamiento de datos. De tal manera que en ellas se tienen los siguientes parámetros: 
 
 #### Máquina de estados 1: 
 
