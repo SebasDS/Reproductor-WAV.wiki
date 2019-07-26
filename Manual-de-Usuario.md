@@ -24,7 +24,7 @@ Este periférico se encarga de hacer la temporización del programa, la cual se 
 ## GPIO - Botón y Configuración DAC
 Este periférico se utiliza para la lectura del Botón que inicia la reproducción del Audio, se implementa a partir de la librería de Litex. 
 
-También lo usamos para enviar señales constantes a los pines XMT, FMT, DMP y FLT del DAC PCM5102 para la configuración del Mute, formato (I2S), modulación de emfasis (desactivado) y Latencia respectivamente.
+También lo usamos para enviar señales constantes a los pines XMT, FMT, DMP y FLT del DAC PCM5102 para la configuración del Mute, formato (I2S), modulación de enfasis (desactivado) y Latencia respectivamente.
 
 ## I2S - Audio
 
