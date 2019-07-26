@@ -40,7 +40,8 @@ El submódulo principal del DAC es donde se describe la lógica combinacional y 
 
 En la lógica combinacional del submodulo I2S se describen los pulsos carga de bit, buffer, los cuales se ven como "enables". El diagrama de bloques del periférico I2S se puede visualizar en la siguiente figura.
 
-![](https://user-images.githubusercontent.com/50491191/61857359-a4ca8880-ae89-11e9-8e5a-2e923b2dfcc0.png)
+![Diagrama de Flujo](https://user-images.githubusercontent.com/50490584/61957585-34a12d00-af85-11e9-9f03-3b378b2a033c.png)
+
 
 #### Lógica secuencial
 
