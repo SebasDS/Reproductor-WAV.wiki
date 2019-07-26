@@ -48,15 +48,21 @@ Para la lógica secuencial se inicializan los contadores que dominan los relojes
 
 #### Memorias del submodulo I2S
 
-Se instancian dos memorias de 32 bits de ancho por 44100 registros de profundidad. La idea principal de las memorias es que mientras que una esté recibiendo los datos provenientes del Software, la otra esté enviando los datos para serializarlos y reproducirlos. Cuando la reproducción consuma la mitad de datos de una memoria, la otra empieza el almacenamiento de datos. De tal manera que en ellas se tienen los siguientes parámetros: 
+Se instancian dos memorias de 32 bits de ancho por 44100 registros de profundidad. La idea principal de las memorias es que mientras que una esté recibiendo los datos provenientes del Software, la otra esté enviando los datos para serializarlos y reproducirlos. Cuando la reproducción consuma la mitad de datos de una memoria, la otra empieza el almacenamiento de datos.
+Los puertos de control de la memoria son:
 
-#### Máquina de estados 1: 
+* **adr:** Puntero que indica la posición de lectura/escritura de la memoria, va de 0 a 44100.
+* **dat_w:** Puerto en el que se escriben los datos, se ubican de acuerdo a **adr**.
+* **dat_r:** Puerto del que se leen los datos, se obtienen de acuerdo a **adr**.
+* **we:** Enable que habilita la escritura de la memoria.
+
+#### Máquina de estados - i2s_mem_fsm: 
 
 En la primera máquina de estados se lleva a cabo el proceso de guardar en las memorias. Si las lecturas están activas, se guardan los datos en la memoria que diga el selector de memoria. Esto se puede observar en el siguiente diagrama de estados. 
 
 ![FMS_1](https://user-images.githubusercontent.com/50490584/61930209-ba4fb900-af42-11e9-902d-798f16b4f6b5.png)
 
-#### Máquina de estados 2:
+#### Máquina de estados - i2s_repro_fsm:
 
 En la segunda máquina de estados se establece la configuración de Hardware del periférico. El diagrama se puede observar a continuación:
 
