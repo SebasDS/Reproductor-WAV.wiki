@@ -28,6 +28,8 @@ Este periférico se utiliza para la lectura del Botón que inicia la reproducci�
 
 Este periférico se usa como protocolo de comunicación para enviar los datos de audio hacia el DAC PCM5102. Es construido desde cero. Requiere como información de inicialización un divisor de frecuencia para los datos, 35 por defecto; un divisor de frecuencia para el filtro digital, 9 por defecto y un tamaño en bits por muestra, 16 por defecto.
 
+![pcm5102](https://user-images.githubusercontent.com/50490584/61957873-d6287e80-af85-11e9-8f56-0ba7ce0eb4a5.jpg)
+
 # Compilación del Software
 
 ## Procesamiento del archivo wav
