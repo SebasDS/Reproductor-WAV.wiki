@@ -38,4 +38,25 @@ Como primer paso se debe ubicar el archivo de audio wav que se quiera reproducir
 
 ## Reproducción del Audio
 
-Inicialmente se pone en espera el programa para que reciba el botón que inicia la reproducción "gpio_play". Cuando se presione el botón el software carga los registros de configuración de I2S y envía por GPIO las señales para configurar el funcionamiento del DAC. Típicamente en config_dac_out se debe escribir b1000, en este registro el bit más significativo se puede modificar en cualquier parte del programa para poner un Mute en la salida de audio del DAC. Posteriormente se procede a iniciar la carga de datos a la memoria del periférico I2S.
+Inicialmente se pone en espera el programa para que reciba el botón que inicia la reproducción "gpio_play". Cuando se presione el botón de Play, el software carga los registros de configuración de I2S y envía por GPIO las señales para configurar el funcionamiento del DAC. Típicamente en config_dac_out se debe escribir b1000, en este registro el bit más significativo se puede modificar en cualquier parte del programa para poner un Mute en la salida de audio del DAC. Posteriormente se procede a iniciar la carga de datos a la memoria del periférico I2S.
+
+`void cargar_datos(){
+  int j=0;
+  i2s_Start_save_write(1);
+  while(j<44099){
+      //i2s_to_memory_write(song[frame]);
+      i2s_to_memory_write(sen_1kHz_2c_16b[j%89]);
+      i2s_r_en_write(1);
+      j++;
+      frame++;
+  }
+  printf("una memoria cargada\n");
+  i2s_Start_save_write(0);
+}`
+
+La función `cargar_datos()` se encarga de poner la información en el registro to_memory para que el periférico los pueda leer. En el argumento de to_memory_write se debe poner el nombre del arreglo que almacena la información del wav en el archivo .h.
+Una vez termina de cargar la primer memoria, podemos enviar un bit activo por `i2s_Play_write()` para inciar la reproducción.
+
+Luego el  programa entra en un nuevo ciclo indefinido donde lee recurrentemente los registros begin_save_1 y begin_save_2 para cargar las memorias con la misma función `cargar_datos()`. Despues de cada carga se debe esperar almenos un milisegundo con `wait_ms()` para evitar la recarga consecutiva de la misma memoria.
+
+
