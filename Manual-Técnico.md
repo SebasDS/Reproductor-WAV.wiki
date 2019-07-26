@@ -65,3 +65,9 @@ En la segunda máquina de estados se establece la configuración de Hardware del
 ## Submodulo Clock
 
 El primer paso para la configuración del periférico es dar cuenta de su reloj, que se ve reflejado en los pines físicos del modulo. Los párametros del Clock son un contador, que debe llegar hasta cierto máximo; un nivel de ciclo, que determina cuándo el clock cambia de estado, siempre que este nivel sea menor que el contador; y finalmente, un fase que que invierte el reloj si está en alto, aunque su estado normal es bajo (0).
+
+# Mapa de memoria
+
+En la siguiente figura se puede visualizar el mapa de memoria, donde cada color representa un periférico.
+
+![](https://user-images.githubusercontent.com/50490584/61947628-51c90200-af6b-11e9-834a-d22c6de7465f.png)
