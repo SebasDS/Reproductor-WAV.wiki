@@ -17,6 +17,7 @@ Como se mencionó anteriormente, el SoC consta de 4 periféricos los cuales mane
 
 A partir del periférico GPIO proporcionado por Litex, se usa el módulo de GPI para recibir la información del boton "Play" que activa la reproducción del audio "gpio_play". Se usa el módulo GPO para transmitir la información de configuración del DAC PCM 5102 "config_dac" por medio de salidas de propósito general.
 
+![GPIO](https://user-images.githubusercontent.com/50490584/61949222-b1291100-af6f-11e9-8514-d6029f28463e.png)
 ## I2S
 
 El modulo DAC para el audio se controla a partir del protocolo I2S y se le envían datos por medio del Software. Específicamente, el modulo de audio es un decodificador PCM5102 con sonido estéreo y con funcionamiento en 16,24 o 32 bits. Este periférico tiene 9 entradas de datos conectadas por Wishbone:
@@ -43,7 +44,7 @@ En la lógica combinacional del submodulo I2S se describen los pulsos carga de b
 
 #### Lógica secuencial
 
-Para la lógica secuencial se inicializan los contadores que dominan los relojes del bck y del scl. De manera secuencial se activan los bits de begin_save_ 1 o 2 dependiendo del selector de memoria "sel_mem". Este bit cambia de acuerdo a la reproducción del audio. Los datos que se reproducen provienen de dos memorias, mientras que en una se ejecuta la reproducción, en la otra se ejecuta el almacenamiento.
+Para la lógica secuencial se inicializan los contadores que dominan los relojes del bck y del scl, reiniciandolos cuando lleguen a 2*Divisor_bck y 2*Divisor_scl respectivamente. De manera secuencial se activan los bits de begin_save_ 1 o 2 dependiendo del selector de memoria "sel_mem". Este bit cambia de acuerdo a la reproducción del audio. Los datos que se reproducen provienen de dos memorias, mientras que en una se ejecuta la reproducción, en la otra se ejecuta el almacenamiento.
 
 
 #### Memorias del submodulo I2S
@@ -64,13 +65,13 @@ En la primera máquina de estados se lleva a cabo el proceso de guardar en las m
 
 #### Máquina de estados - i2s_repro_fsm:
 
-En la segunda máquina de estados se establece la configuración de Hardware del periférico. El diagrama se puede observar a continuación:
+En la segunda máquina de estados se realiza la carga del shift register y su correspondiente serialización según el protocolo I2S del periférico. El diagrama se puede observar a continuación:
 
 ![FMS_2](https://user-images.githubusercontent.com/50490584/61930463-6abdbd00-af43-11e9-8cb7-d8b00887be18.png)
 
 ## Submodulo Clock
 
-El primer paso para la configuración del periférico es dar cuenta de su reloj, que se ve reflejado en los pines físicos del modulo. Los párametros del Clock son un contador, que debe llegar hasta cierto máximo; un nivel de ciclo, que determina cuándo el clock cambia de estado, siempre que este nivel sea menor que el contador; y finalmente, un fase que que invierte el reloj si está en alto, aunque su estado normal es bajo (0).
+Para la comunicación del periférico se configuran los relojes bck y scl, que se ven reflejados en los pines físicos del DAC. El submódulo requiere de una señal sincrónica que funcione como contador, este se compara con divisor_bck y divisor_scl para cambiar de estado. El parámetro phase determina si el cambio de estado es de Alto a Bajo o viceversa.
 
 # Mapa de memoria
 
